@@ -18,7 +18,7 @@ This bot is currently under development, should be released by end of 2026. Stay
 ## Other commands
 
 - `/ping` checks whether Calendeers is online.
-- `!help` lists the bot's features.
+- `/help` explains all commands and how to get started.
 
 ## Setup
 

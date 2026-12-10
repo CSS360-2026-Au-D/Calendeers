@@ -108,7 +108,7 @@ Three simplifications keep the graphs readable:
 
 ### 1. Interaction dispatch: `execute()` in `src/events/interactionCreate.js`
 
-When the bot starts, `src/helpers/loadEvents.js` registers each file in the `events` folder as a Discord event listener. Slash commands, select-menu picks, and modal submissions all arrive as one event, `interactionCreate`, so this `execute()` function is their single entry point. Plain chat messages, such as `!help`, are a separate event handled by `messageCreate.js`.
+When the bot starts, `src/helpers/loadEvents.js` registers each file in the `events` folder as a Discord event listener. Slash commands, select-menu picks, and modal submissions all arrive as one event, `interactionCreate`, so this `execute()` function is their single entry point. The `/help` command uses this same interaction handler; there is no separate plain-message help listener.
 
 ```mermaid
 flowchart LR

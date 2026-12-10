@@ -1,5 +1,5 @@
 import {
-  handlePing, handleConnect, handleDisconnect, handleSchedule,
+  handleHelp, handlePing, handleConnect, handleDisconnect, handleSchedule,
   handleUpcomingAssignments, handleMissing, handleClasses
 } from "../interactions/commands.js";
 import { handleMarkDone, handleConnectSubmit } from "../interactions/components.js";
@@ -10,6 +10,7 @@ export {
 } from "../interactions/formatters.js";
 
 const commands = new Map([
+  ["help", handleHelp],
   ["ping", handlePing],
   ["connect", handleConnect],
   ["disconnect", handleDisconnect],

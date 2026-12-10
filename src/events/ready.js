@@ -50,6 +50,10 @@ const event = {
     for (const guild of client.guilds.cache.values()) {
       const commands = [
         {
+          name: "help",
+          description: "Learn how to use Calendeers and its commands"
+        },
+        {
           name: "connect",
           description: "Connect your Canvas calendar and Register.UW class schedule"
         },

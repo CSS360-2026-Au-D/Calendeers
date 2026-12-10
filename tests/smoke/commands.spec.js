@@ -67,6 +67,32 @@ describe("Client Ready Event", function () {
         expect(readyEvent.name).to.equal("clientReady");
         expect(readyEvent.once).to.equal(true);
     });
+
+    it("registers /help with the other slash commands", async function () {
+        const registered = [];
+        const client = {
+            user: { username: "Calendeers" },
+            guilds: { cache: new Map([["guild", {
+                name: "Test Guild",
+                commands: { create: async command => { registered.push(command); } }
+            }]]) },
+            users: { cache: new Map() }
+        };
+        const originalSetTimeout = globalThis.setTimeout;
+        globalThis.setTimeout = () => 0;
+        try {
+            await readyEvent.execute(client);
+        } finally {
+            globalThis.setTimeout = originalSetTimeout;
+        }
+
+        expect(registered.map(command => command.name)).to.have.members([
+            "help", "connect", "schedule", "classes", "disconnect",
+            "ping", "upcoming-assignments", "missing"
+        ]);
+        expect(registered.find(command => command.name === "help").description)
+            .to.include("commands");
+    });
 });
 
 describe("Calendeers Slash Command Smoke Tests", function () {
@@ -74,6 +100,33 @@ describe("Calendeers Slash Command Smoke Tests", function () {
     // Clean up any test data left behind.
     after(function () {
         removeCompletedAssignments(TEST_USER_ID);
+    });
+
+    // ==========================================
+    // HELP
+    // ==========================================
+
+    describe("/help", function () {
+        it("explains every command, its options, and how to get started privately", async function () {
+            const request = createCommandInteraction("help");
+            await event.execute(request);
+
+            const reply = request.getReply();
+            expect(reply.flags).to.equal(MessageFlags.Ephemeral);
+            expect(reply.content).to.include("Canvas Calendar Feed URL");
+            expect(reply.content).to.include("Register.UW");
+            for (const name of [
+                "help", "connect", "classes", "schedule",
+                "upcoming-assignments", "missing", "disconnect", "ping"
+            ]) {
+                expect(reply.content).to.include(`/${name}`);
+            }
+            expect(reply.content).to.include("number-of-days");
+            expect(reply.content).to.include("course");
+            expect(reply.content).to.include("14 days");
+            expect(reply.content).to.include("mark submitted assignments as done");
+            expect(reply.content).to.include("daily assignment reminders");
+        });
     });
 
     // ==========================================

@@ -18,6 +18,28 @@ function canvasErrorMessage(error, fallback) {
   return error instanceof CanvasFeedError ? error.message : fallback;
 }
 
+export async function handleHelp(interaction) {
+  await interaction.reply({
+    content: [
+      "**Calendeers Help**",
+      "Start with `/connect`: enter your Canvas Calendar Feed URL and upload your Register.UW class schedule `.ics` file.",
+      "",
+      "**Commands**",
+      "• `/help` — Show this guide.",
+      "• `/connect` — Link or replace your Canvas feed and Register.UW class schedule.",
+      "• `/classes` — View your classes, meeting days, times, and locations.",
+      "• `/schedule` — View upcoming Canvas calendar events, including assignments.",
+      "• `/upcoming-assignments number-of-days:<1-30> [course:<name>]` — View assignments and quizzes due in the next 1-30 days; optionally filter by course.",
+      "• `/missing [days:<1-120>]` — View past-due Canvas assignments (14 days by default). Use the menu to mark submitted assignments as done; the feed cannot verify submission status.",
+      "• `/disconnect` — Remove your linked calendars and saved completion marks.",
+      "• `/ping` — Check whether Calendeers is online.",
+      "",
+      "Calendeers also sends daily assignment reminders and welcomes new server members."
+    ].join("\n"),
+    flags: MessageFlags.Ephemeral
+  });
+}
+
 export async function handlePing(interaction) {
   await interaction.reply(
     "Heya! Calendeers is online!"
