@@ -88,7 +88,7 @@ describe("Client Ready Event", function () {
 
         expect(registered.map(command => command.name)).to.have.members([
             "help", "connect", "schedule", "classes", "disconnect",
-            "ping", "upcoming-assignments", "missing"
+            "ping", "status", "upcoming-assignments", "missing"
         ]);
         expect(registered.find(command => command.name === "help").description)
             .to.include("commands");
@@ -117,7 +117,7 @@ describe("Calendeers Slash Command Smoke Tests", function () {
             expect(reply.content).to.include("Register.UW");
             for (const name of [
                 "help", "connect", "classes", "schedule",
-                "upcoming-assignments", "missing", "disconnect", "ping"
+                "upcoming-assignments", "missing", "disconnect", "ping", "status"
             ]) {
                 expect(reply.content).to.include(`/${name}`);
             }

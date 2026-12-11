@@ -19,7 +19,7 @@ This bot is currently under development, should be released by end of 2026. Stay
 
 - `/ping` checks whether Calendeers is online.
 - `/help` explains all commands and how to get started.
-
+- `/status` privately shows your calendar connection status.
 ## Setup
 
 Copy `.env-sample` to `.env` and fill in:

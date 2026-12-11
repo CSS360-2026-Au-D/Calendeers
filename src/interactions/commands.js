@@ -33,6 +33,7 @@ export async function handleHelp(interaction) {
       "• `/missing [days:<1-120>]` — View past-due Canvas assignments (14 days by default). Use the menu to mark submitted assignments as done; the feed cannot verify submission status.",
       "• `/disconnect` — Remove your linked calendars and saved completion marks.",
       "• `/ping` — Check whether Calendeers is online.",
+      "• `/status` — Check your calendar connection status.",
       "",
       "Calendeers also sends daily assignment reminders and welcomes new server members."
     ].join("\n"),
@@ -247,4 +248,19 @@ export async function handleClasses(interaction) {
       "Please try `/connect` again."
     );
   }
+}
+export async function handleStatus(interaction) {
+  const calendar = getCalendar(interaction.user.id);
+  const schedule = getSchedule(interaction.user.id);
+
+  await interaction.reply({
+    content: [
+      "**Your Connection Status**",
+      `Canvas Calendar: ${calendar ? "✅ Connected" : "❌ Not connected"}`,
+      `Class Schedule: ${schedule ? "✅ Connected" : "❌ Not connected"}`,
+      "",
+      "Use `/connect` to update your calendars."
+    ].join("\n"),
+    flags: MessageFlags.Ephemeral
+  });
 }

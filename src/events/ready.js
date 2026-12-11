@@ -74,6 +74,10 @@ const event = {
           description: "Check whether Calendeers is online"
         },
         {
+  name: "status",
+  description: "Check your calendar connection status"
+},
+        {
           name: "upcoming-assignments",
           description: "View upcoming Canvas assignments",
           options: [

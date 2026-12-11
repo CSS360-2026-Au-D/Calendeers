@@ -299,4 +299,37 @@ describe("interaction routing and handlers", () => {
     expect(getSchedule("user-two")).to.deep.equal(schedule);
     expect(getCompletedAssignments("user-two")).to.deep.equal(["assignment"]);
   });
+    it("shows connected calendars privately", async () => {
+    saveCalendar("user-one", feedURL);
+    saveSchedule("user-one", { courses: [] });
+
+    const request = interaction("command", "status");
+    await event.execute(request);
+
+    expect(request.response.content).to.include("Canvas Calendar: ✅ Connected");
+    expect(request.response.content).to.include("Class Schedule: ✅ Connected");
+    expect(request.response.flags).to.equal(MessageFlags.Ephemeral);
+    expect(request.response.content).to.not.include(feedURL);
+  });
+
+  it("shows disconnected calendars", async () => {
+    saveCalendar("user-two", feedURL);
+
+    const request = interaction("command", "status");
+    await event.execute(request);
+
+    expect(request.response.content).to.include("Canvas Calendar: ❌ Not connected");
+    expect(request.response.content).to.include("Class Schedule: ❌ Not connected");
+    expect(request.response.flags).to.equal(MessageFlags.Ephemeral);
+  });
+
+  it("shows a partially connected calendar", async () => {
+    saveCalendar("user-one", feedURL);
+
+    const request = interaction("command", "status");
+    await event.execute(request);
+
+    expect(request.response.content).to.include("Canvas Calendar: ✅ Connected");
+    expect(request.response.content).to.include("Class Schedule: ❌ Not connected");
+  });
 });
