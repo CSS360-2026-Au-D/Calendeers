@@ -4,12 +4,14 @@ import {
 } from "discord.js";
 import {
   getCalendar, removeCalendar, getSchedule, removeSchedule,
-  getCompletedAssignments, getCompletedAssignmentTimes, removeCompletedAssignments
+  getCompletedAssignments, getCompletedAssignmentTimes, removeCompletedAssignments,
+  removeDailyPlan
 } from "../services/calendarStore.js";
 import {
   getUpcomingEvents, getMissingAssignments, getWeeklySummary, CanvasFeedError
 } from "../services/canvasFeed.js";
 import { formatClassSchedule } from "../services/classSchedule.js";
+import { invalidateDailyPlanSelection } from "../services/dailyPlanInteraction.js";
 import {
   safeText, formatUpcomingEvents, formatUpcomingAssignments,
   formatMissingAssignments, formatWeeklySummary, buildMarkDoneMenu
@@ -86,12 +88,14 @@ export async function handleDisconnect(interaction) {
   const removedCalendar = removeCalendar(interaction.user.id);
   const removedSchedule = removeSchedule(interaction.user.id);
   removeCompletedAssignments(interaction.user.id);
+  const removedPlan = removeDailyPlan(interaction.user.id);
+  invalidateDailyPlanSelection(interaction.user.id);
   const removed = removedCalendar || removedSchedule;
 
   await interaction.reply({
     content: removed
       ? "✅ Your calendars were removed."
-      : "You don't have a connected calendar.",
+      : removedPlan ? "✅ Your daily plan was removed." : "You don't have a connected calendar.",
     flags: MessageFlags.Ephemeral
   });
 }
@@ -320,11 +324,17 @@ export async function handlePrivacy(interaction) {
     content: [
       "**Privacy Information**",
       "",
-      "Your Canvas calendar link and class schedule are encrypted when stored.",
-      "Your completed assignment IDs are also saved, but are not encrypted.",
-      "Your data is used to show classes, assignments, and reminders.",
+      "Your Canvas calendar link, class schedule, and daily plan—including selected assignments and reminder time—are encrypted when stored.",
+      "Your Discord user ID is used to associate these records with your account and is not encrypted.",
+      "Completed-assignment IDs and the times you marked them done are saved without encryption.",
       "",
-      "Use `/disconnect` to remove your saved calendars, class schedule, and completion marks."
+      "Calendeers uses this data to show your classes and assignments and send reminders.",
+      "Automatic assignment reminders may appear in a configured Discord channel; daily-plan reminders are sent by DM.",
+      "Your completed assignment IDs are also saved, but are not encrypted.",
+      "",
+      "",
+      "Use /disconnect to remove the bot’s saved calendars, class schedule, completion marks, and daily plan.",
+      "Disconnecting does not delete reminders already posted to Discord."
     ].join("\n"),
     flags: MessageFlags.Ephemeral
   });
